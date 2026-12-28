@@ -296,15 +296,14 @@ outputtypes = {
 }
 
 def LineReader(infile, spliton=None, rtl=False):
-    f = open(infile)
-    for l in f.readlines() :
-        #l = l.rstrip("\n")
-        l = l[:-1]
-        if spliton is not None :
-            res = (None, l.split(spliton), None, None, rtl)
-        else :
-            res = (None, (l, ), None, None, rtl)
-        yield res
+    with open(infile, encoding="utf-8-sig") as f:
+        for l in f:
+            l = l.rstrip("\n")
+            if spliton is not None :
+                res = (None, l.split(spliton), None, None, rtl)
+            else :
+                res = (None, (l, ), None, None, rtl)
+            yield res
 
 def FtmlReader(infile, spliton=None, rtl=False):
     etree = parse(infile)
